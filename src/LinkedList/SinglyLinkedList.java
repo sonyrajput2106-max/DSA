@@ -138,11 +138,143 @@ public class SinglyLinkedList {
 
 
 
-    //.........SEARCHING.........
-//    public int findPosition(int target){
-//
-//    }
+//    .........SEARCHING.........
+    public boolean search(int target){
+        Node temp = head;
+        while(temp != null){
+            if(temp.data == target){
+                return true;
+            }
+            else{
+                temp = temp.next;
+            }
+        }
+        return false;
+    }
 
+
+
+
+// returns 1 -based positon
+    public int findPosition(int target){
+     Node temp = head;
+     int position = 1;
+     while(temp!= null){
+         if(temp.data == target){
+             return position;
+         }
+         else{
+             temp = temp.next;
+             position++;
+         }
+     }
+     return -1;
+    }
+
+
+
+    //..........UPDATING..........
+    public void updateAtPositon(int position, int newData){
+        if (position <1 || position > size+1){
+            System.out.println("Invalid position given in input");
+            return;
+        }
+        Node temp = head;
+
+        for(int i =1; i<=position-1; i++){
+            temp = temp.next;
+        }
+        temp.data = newData;
+    }
+
+
+    //Update first occurance of value
+    public boolean updateValue(int oldValue , int newValue){
+    Node temp = head;
+    while(temp != null){
+        if(temp.data == oldValue){
+            temp.data = newValue;
+            return true;
+        }
+
+        temp = temp.next;
+    }
+    return false;
+    }
+
+
+//    ..........DELETION..........
+public void deleteHead(){
+        if (head == null){
+            System.out.println("linked list is empty");
+            return;
+        }
+
+        head = head.next;
+        size--;
+
+        //check
+    if (head == null){
+        tail = null;
+    }
+}
+
+//delete last node
+    public void deleteTail(){
+        if (head == null){
+            System.out.println("ll is empty");
+            return;
+        }
+
+        //check for single node
+        if(head == tail){
+            head = null;
+            tail = null;
+            size = 0;
+            return;
+        }
+
+        //for normal >1 length ll
+        Node temp= head ;
+        for(int i =1; i<=size-2;i++){
+            temp = temp.next;
+        }
+
+        temp.next = null;
+        tail = temp;
+
+        size--;
+    }
+
+
+    //delete at position
+    public void deleteAtPosition(int position){
+        if (position < 1 || position > size+1){
+            System.out.println("invalid positions");
+            return;
+        }
+        if (position ==1){
+            deleteHead();
+            return;
+        }
+
+        if (position == size){
+            deleteTail();
+            return;
+        }
+
+        Node prev = head;
+        for (int i =1; i<=position;i++){
+            prev = prev.next;
+        }
+        Node curr = prev.next;
+        Node forward = curr.next;
+
+        prev.next = forward;
+        curr.next = null;
+
+        size--;
+    }
 
 
 
@@ -181,5 +313,10 @@ if (mylist.isEmpty()){
         System.out.println(mylist.getHead());
         System.out.println(mylist.getTail());
         System.out.println(mylist.getSize());
+
+        System.out.println("Found or not: " + mylist.search(200));
+        System.out.println("Position of 200 is:" + mylist.findPosition(200));
+        mylist.updateAtPositon(3,3);
+
     }
 }
