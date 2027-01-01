@@ -277,12 +277,27 @@ public void deleteHead(){
     }
 
 
+public int middle(){
+        Node slow = head;
+        Node fast = head;
+
+        while(fast != null){
+            fast = fast.next;
+            if(fast != null){
+                fast = fast.next;
+                slow = slow.next;
+            }
+        }
+        return slow.data;
+
+}
+
 
     static void main() {
 SinglyLinkedList  mylist = new SinglyLinkedList();
-if (mylist.isEmpty()){
-    System.out.println("List is empty");
-}
+//if (mylist.isEmpty()){
+//    System.out.println("List is empty");
+//}
 
         System.out.println("Size of list : " + mylist.getSize());
    mylist.insertAtHead(10);
@@ -297,7 +312,7 @@ if (mylist.isEmpty()){
         mylist.insertAtTail(100);
         mylist.printList();
 
-        mylist.insertAtTail(110);
+        mylist.insertAtTail(110); 
         mylist.printList();
 
         mylist.insertAtTail(120);
@@ -310,13 +325,20 @@ if (mylist.isEmpty()){
         mylist.insertAtPosition(5,220);
         mylist.printList();
 
-        System.out.println(mylist.getHead());
-        System.out.println(mylist.getTail());
-        System.out.println(mylist.getSize());
+        System.out.println("middle is :" +mylist.middle());
 
-        System.out.println("Found or not: " + mylist.search(200));
-        System.out.println("Position of 200 is:" + mylist.findPosition(200));
-        mylist.updateAtPositon(3,3);
 
+
+
+//        System.out.println(mylist.getHead());
+//        System.out.println(mylist.getTail());
+//        System.out.println(mylist.getSize());
+//
+//        System.out.println("Found or not: " + mylist.search(200));
+//        System.out.println("Position of 200 is:" + mylist.findPosition(200));
+//        mylist.updateAtPositon(3,3);
+
+
+        //this is just a comment
     }
 }

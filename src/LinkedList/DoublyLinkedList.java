@@ -245,5 +245,6 @@ myList.printList();
         myList.printList();
 
         myList.printBackward();
+//        myList.deleteAtTail();
     }
 }
